@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">CardWallet</string>
+    <string name="tab_wallet">卡包</string>
+    <string name="tab_asset">资产</string>
+    <string name="tab_profile">我的</string>
+    <string name="add_card">添加卡片</string>
+    <string name="edit_card">编辑卡片</string>
+    <string name="card_detail">卡片详情</string>
+    <string name="delete_confirm">确认删除</string>
+    <string name="delete_message">删除后无法恢复，确定要删除这张卡片吗？</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="save">保存</string>
+    <string name="search">搜索</string>
+    <string name="splash_tagline">做全新的集卡神器，做全新的资产管理工具</string>
+</resources>

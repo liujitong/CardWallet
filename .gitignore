@@ -1,0 +1,70 @@
+# ============================================================
+# CardWallet 仓库
+#   android/  Android 客户端工程（Kotlin · Compose · Room · Hilt）
+#   pc/       电脑端工程（Python · PySide6，只读）
+#   docs/     文档
+#   tools/    跨端脚本
+#
+# 不进仓库的四类东西，都在下面显式列出来：
+#   1. 签名材料（丢了无法覆盖升级，泄露则任何人都能冒名发版）
+#   2. 本机构建产物与日志
+#   3. 含真实财务数据的库与发布包
+#   4. 编辑器 / 工具链的本机配置
+# ============================================================
+
+# ---- 通用 ----
+.DS_Store
+Thumbs.db
+*.iml
+*.log
+*.hprof
+
+# ---- 发布产物与真实数据（只在本机保留）----
+dist/
+.history/
+build/
+
+# ---- 本机工作记录 ----
+.workbuddy/
+
+# ---- 签名材料：绝不入库 ----
+android/keystore/
+android/keystore.properties
+keystore.properties
+*.jks
+*.keystore
+
+# ---- Android 端 ----
+android/.gradle/
+android/.gradle-user/
+android/.kotlin/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+android/**/CardWalletData/
+
+# ---- 电脑端 ----
+pc/.venv/
+pc/build/
+pc/dist/
+pc/.pytest_cache/
+pc/**/__pycache__/
+pc/**/*.pyc
+pc/.mypy_cache/
+pc/.ruff_cache/
+pc/.test-temp*/
+
+# PC 运行期数据目录（库、备份、settings.json）。程序按设计在程序目录下自建它，
+# 所以任何一次本地运行 / 自检都会在仓库里留下一个预建数据库——别让它被打进发布包。
+pc/CardWalletData/
+
+# 互操作夹具：明文库与密文样本是**跨端 golden file**，要入库
+# （两侧测试依赖同一份内容，重新生成必须逐字节一致）；生成过程中的安全副本不入库。
+pc/tests/fixtures/backups/
+
+# 本地同步凭据（仅测试用）
+pc/**/credentials.local.json

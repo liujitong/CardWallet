@@ -1,0 +1,20 @@
+# CardWallet PC 端 —— 构建与测试依赖（全部锁定版本）
+#
+# 安装：python -m pip install -r requirements.txt -r requirements-dev.txt
+# 这些包**不进入发行包**（cardwallet.spec 里已排除 pytest / PyInstaller / PIL）。
+
+# ---- 测试 ----
+pytest==9.1.1
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.21.0
+
+# ---- 打包 ----
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.7
+altgraph==0.17.5
+setuptools==84.0.0
+
+# ---- 图标生成（tools/make_icon.py）----
+Pillow==12.3.0

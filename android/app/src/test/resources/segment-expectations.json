@@ -1,0 +1,71 @@
+{
+  "_comment": "PC 与 Android 共用的增量段互操作期望值。两端各写一份断言去满足它，改协议必须同时改这里。",
+  "changes": [
+    {
+      "base": {
+        "amount": 100.0,
+        "updatedAt": 1789639239100
+      },
+      "baseRevision": 1,
+      "changedFields": [
+        "amount",
+        "updatedAt"
+      ],
+      "entityType": "asset_accounts",
+      "entityUuid": "951eac33-2a80-3437-bd37-be5ad4385abb",
+      "operation": "upsert",
+      "payload": {
+        "amount": 8888.88,
+        "updatedAt": 1789639239106
+      },
+      "revision": 2,
+      "seq": 5
+    },
+    {
+      "base": {
+        "notes": "",
+        "updatedAt": 1789639239102
+      },
+      "baseRevision": 1,
+      "changedFields": [
+        "notes",
+        "updatedAt"
+      ],
+      "entityType": "loans",
+      "entityUuid": "e0d02aed-0154-38b2-bb65-de3ccf5e33f2",
+      "operation": "upsert",
+      "payload": {
+        "notes": "改过的备注",
+        "updatedAt": 1789639239107
+      },
+      "revision": 2,
+      "seq": 6
+    },
+    {
+      "base": {
+        "deletedAt": null,
+        "updatedAt": 1789639239104
+      },
+      "baseRevision": 1,
+      "changedFields": [
+        "deletedAt",
+        "updatedAt"
+      ],
+      "entityType": "investments",
+      "entityUuid": "c30c6764-f194-325e-be22-3556877d9f85",
+      "operation": "delete",
+      "payload": {
+        "deletedAt": 1789639239108,
+        "updatedAt": 1789639239108
+      },
+      "revision": 2,
+      "seq": 7
+    }
+  ],
+  "deviceId": "pc-interop-a",
+  "fromSeq": 5,
+  "password": "interop-test-password",
+  "protocol": 2,
+  "schemaVersion": 22,
+  "toSeq": 7
+}

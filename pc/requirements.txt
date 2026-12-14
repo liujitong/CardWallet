@@ -1,0 +1,50 @@
+# CardWallet PC 端 —— 运行时依赖（全部锁定版本）
+#
+# 安装：python -m pip install -r requirements.txt
+# 本文件只放**运行必需**的包；构建/测试用依赖见 requirements-dev.txt。
+#
+# 版本策略：全部精确锁定。理由是这个应用要能读 10 年前的账本、也要能解开
+# 手机两个月前备的份——依赖漂移带来的行为变化比不升级的风险大得多。
+# 升级时请连带跑一遍 `python -m pytest tests/ -q` 和一次打包自检。
+
+# ---- 界面 ----
+# 用 -Essentials 而不是 PySide6 元包：元包会连带拉进 Addons（WebEngine、
+# Charts、Multimedia、3D…），体积直接翻三倍，而本项目只用
+# QtCore/QtGui/QtWidgets 加 QtSvg/QtXml。
+#
+# QtSvg **不是可选项**：银行横版 Logo 与卡组织 Logo 在数据库里就是 SVG 文本
+# （banks.horizontalLogoSvg / card_organization_logos.svgData），导航图标也是
+# 内联 SVG。缺了它不会报错，只会让卡面静默退化成「品牌色色块 + 首字」。
+# `--self-test` 会打印一行矢量渲染探针，就是为了让这件事在发布前暴露。
+PySide6-Essentials==6.11.2
+shiboken6==6.11.2
+
+# 本项目不用 PySide6-Fluent-Widgets（连同它的 PySideSix-Frameless-Window 与
+# darkdetect）。两个原因：
+#   1. 它的许可证是 **GPLv3**（不是 MIT），有商业分发计划时会要求开源；
+#   2. 它是「装不上就静默降级」的**可选**依赖——打包漏收时界面会悄悄变朴素、
+#      不报错，属于最难在发布前发现的那类缺陷。
+# 现在界面风格由 cardwallet_pc/ui/theme.py 手写的 Material 3 QSS 提供，
+# 不依赖任何第三方外观包。
+
+# ---- 网络（WebDAV）----
+requests==2.34.2
+certifi==2026.7.22
+charset-normalizer==3.5.1
+idna==3.19
+urllib3==2.7.0
+
+# ---- 加密（CWBACKUP3：PBKDF2-HMAC-SHA256 + AES-256-GCM）----
+cryptography==50.0.1
+cffi==2.1.1
+pycparser==3.0
+
+# ---- 凭据（系统钥匙串）----
+keyring==25.7.0
+jaraco.classes==3.4.0
+jaraco.context==6.1.2
+jaraco.functools==4.6.0
+more-itertools==11.1.0
+pywin32-ctypes==0.2.3; sys_platform == "win32"
+# macOS / Linux 的后端由 keyring 按需导入；本端目前只在 Windows 上验证过，
+# 其他平台若要发行，需要追加 secretstorage / dbus-python 等并实测。

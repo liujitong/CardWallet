@@ -1,0 +1,152 @@
+{
+  "_comment": "PC (identity.py) 与 Android (SyncIdentity.kt) 共用的身份测试向量。两端各有一份**内容完全相同**的副本，各自断言。改算法必须同时改两处和这里。",
+  "algorithm": "MD5(name|entity|parts) → RFC-4122 v3 版本位",
+  "vectors": [
+    {
+      "name": "cards_natural_key",
+      "call": "stable",
+      "entity": "cards",
+      "parts": [
+        "中国银行",
+        "6216610000112233",
+        "长城卡"
+      ],
+      "uuid": "31c11a51-a26b-3957-bd34-5da41e479eed"
+    },
+    {
+      "name": "cards_normalisation_is_applied",
+      "call": "stable",
+      "entity": "cards",
+      "parts": [
+        "  中国银行 ",
+        "6216 6100 0011 2233",
+        "长城卡"
+      ],
+      "uuid": "93e61c5e-f42a-3979-bb86-6a964defc118"
+    },
+    {
+      "name": "asset_accounts_of_one_card",
+      "call": "stable",
+      "entity": "asset_accounts",
+      "parts": [
+        "31c11a51-a26b-3957-bd34-5da41e479eed",
+        "USD"
+      ],
+      "uuid": "640f7141-2679-3a8e-b32b-ceeb32e4d5ac"
+    },
+    {
+      "name": "asset_accounts_other_currency_differs",
+      "call": "stable",
+      "entity": "asset_accounts",
+      "parts": [
+        "31c11a51-a26b-3957-bd34-5da41e479eed",
+        "JPY"
+      ],
+      "uuid": "0441ccd9-63e3-3664-b2bb-6f994b2017e9"
+    },
+    {
+      "name": "loans_typical",
+      "call": "stable",
+      "entity": "loans",
+      "parts": [
+        "CMB",
+        500000.0,
+        "CNY",
+        1789600000000
+      ],
+      "uuid": "6ed30225-a14b-3715-8d79-05d82a035c21"
+    },
+    {
+      "name": "loans_zero_principal_float",
+      "call": "stable",
+      "entity": "loans",
+      "parts": [
+        "CMB",
+        0.0,
+        "CNY",
+        1789600000000
+      ],
+      "uuid": "d201d157-214a-3128-a7fd-e9fca05754e1"
+    },
+    {
+      "name": "loans_zero_created_at",
+      "call": "stable",
+      "entity": "loans",
+      "parts": [
+        "CMB",
+        500000.0,
+        "CNY",
+        0
+      ],
+      "uuid": "f72501f3-a8bb-3d84-9d6f-4d1e902ac6fe"
+    },
+    {
+      "name": "financial_events_zero_date",
+      "call": "stable",
+      "entity": "financial_events",
+      "parts": [
+        "物业费",
+        0
+      ],
+      "uuid": "9537d32c-d645-3f79-9aa8-2906a01773ee"
+    },
+    {
+      "name": "investments_zero_principal",
+      "call": "stable",
+      "entity": "investments",
+      "parts": [
+        "BOC",
+        0.0,
+        "CNY",
+        0
+      ],
+      "uuid": "22bd1a1a-55ae-3d86-8502-7866d84c77f0"
+    },
+    {
+      "name": "empty_string_part",
+      "call": "stable",
+      "entity": "loans",
+      "parts": [
+        "",
+        100.0,
+        "CNY",
+        1789600000000
+      ],
+      "uuid": "6ee6af02-eab1-3934-b873-0c15f4e4da88"
+    },
+    {
+      "name": "none_part_equals_empty_string",
+      "call": "stable",
+      "entity": "loans",
+      "parts": [
+        null,
+        100.0,
+        "CNY",
+        1789600000000
+      ],
+      "uuid": "6ee6af02-eab1-3934-b873-0c15f4e4da88"
+    },
+    {
+      "name": "legacy_cards_row2",
+      "call": "legacy",
+      "entity": "cards",
+      "rowId": 2,
+      "uuid": "fe279d7c-23d1-38d4-86ec-2c4f466a3f81"
+    },
+    {
+      "name": "legacy_loans_row5",
+      "call": "legacy",
+      "entity": "loans",
+      "rowId": 5,
+      "uuid": "be64b2ca-4449-35eb-880e-c77036e21194"
+    },
+    {
+      "name": "legacy_attempt2",
+      "call": "legacy",
+      "entity": "cards",
+      "rowId": 2,
+      "attempt": 2,
+      "uuid": "918c4c2d-82c0-37e3-b7b6-037ef95f9735"
+    }
+  ]
+}
